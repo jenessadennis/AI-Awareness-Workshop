@@ -8,29 +8,23 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 
-/* ========================================
-   COLOR PALETTE
-   Keeping the existing colors
-======================================== */
+/* COLOR PALETTE */
 
 :root {
-  --cream: #F6F2E9;
-  --paper: #FFFDF8;
-  --dark: #292923;
-  --text: #45443E;
-  --muted: #625F56;
-  --terracotta: #A95032;
-  --terracotta-dark: #873D27;
-  --sage: #E6E9DF;
-  --peach: #F2E3D8;
-  --lavender: #EAE7EF;
-  --border: #DED9CE;
+  --cream: #F3F5F0;
+  --paper: #FCFDFB;
+  --dark: #35463C;
+  --text: #35463C;
+  --muted: #5D6B61;
+  --terracotta: #426354;
+  --terracotta-dark: #304D3E;
+  --sage: #C6D5C9;
+  --peach: #E5ECE5;
+  --lavender: #91AA98;
+  --border: #D7E1D7;
 }
 
-
-/* ========================================
-   GLOBAL SETTINGS
-======================================== */
+/* GLOBAL SETTINGS */
 
 * {
   box-sizing: border-box;
@@ -38,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 1rem;
 }
 
 body {
@@ -83,13 +77,11 @@ a:focus-visible {
 }
 
 section {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 1rem;
 }
 
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* ACCESSIBILITY */
 
 .skip-link {
   position: absolute;
@@ -109,9 +101,7 @@ section {
 }
 
 
-/* ========================================
-   HEADER / HERO SECTION
-======================================== */
+/* HEADER / HERO SECTION */
 
 .site-header {
   background-color: var(--paper);
@@ -149,7 +139,7 @@ section {
 }
 
 
-/* Hero Links */
+/* HERO LINKS */
 
 .hero-actions {
   display: flex;
@@ -191,15 +181,34 @@ section {
 }
 
 
-/* ========================================
-   NAVIGATION
-======================================== */
+/* NAVIGATION */
 
 .main-navigation {
   background-color: var(--dark);
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  position: static;
+  padding: 0.4rem 3%;
+}
+
+.main-navigation ul {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.main-navigation li {
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.main-navigation {
+  background-color: var(--dark);
+  position: static;
   padding: 0.4rem 3%;
 }
 
@@ -229,14 +238,16 @@ section {
   transition: background-color 0.2s ease;
 }
 
-.main-navigation a:hover {
-  background-color: #494840;
+.main-navigation a:hover,
+.main-navigation a:focus-visible {
+  background-color: #91AA98;
+  color: #263D30;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
 }
 
 
-/* ========================================
-   MAIN CONTENT
-======================================== */
+/* MAIN CONTENT */
 
 main {
   max-width: 1100px;
@@ -259,9 +270,7 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   WELCOME SECTION
-======================================== */
+/* WELCOME SECTION */
 
 .welcome-section {
   background-color: var(--sage);
@@ -280,23 +289,20 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   TOPIC SECTIONS
-======================================== */
+/* TOPIC SECTIONS */
 
 #section-one,
 #section-two,
 #section-three,
 #section-four,
-#resources {
+#resources,
+#workshop {
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 
 
-/* ========================================
-   TOPIC LINKS
-======================================== */
+/* TOPIC LINKS */
 
 .topic-links {
   display: grid;
@@ -328,9 +334,7 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   SAFETY REMINDER
-======================================== */
+/* SAFETY REMINDER */
 
 .safety-reminder {
   background-color: var(--sage);
@@ -354,9 +358,7 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   RESOURCES
-======================================== */
+/* RESOURCES AND WORKSHOP CARDS */
 
 .resource-list {
   display: grid;
@@ -396,6 +398,18 @@ main section > p:not(.eyebrow) {
   text-underline-offset: 3px;
 }
 
+/* Coming Soon Labels */
+
+.resource-item .small {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+
+/* CONTENT PLACEHOLDER */
+
 .content-placeholder {
   background-color: var(--paper);
   border: 2px dashed var(--border);
@@ -406,9 +420,7 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   CONFIDENCE SECTION
-======================================== */
+/* CONFIDENCE SECTION */
 
 .confidence-section {
   background-color: var(--peach);
@@ -428,9 +440,7 @@ main section > p:not(.eyebrow) {
 }
 
 
-/* ========================================
-   FOOTER
-======================================== */
+/* FOOTER */
 
 footer {
   background-color: var(--dark);
@@ -455,9 +465,7 @@ footer a {
 }
 
 
-/* ========================================
-   RESPONSIVE DESIGN
-======================================== */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
 
@@ -516,7 +524,7 @@ footer a {
   }
 
   .main-navigation {
-    position: relative;
+    position: static;
     padding: 0.5rem 1rem;
   }
 
@@ -556,9 +564,7 @@ footer a {
 }
 
 
-/* ========================================
-   REDUCED MOTION ACCESSIBILITY
-======================================== */
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -573,4 +579,76 @@ footer a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+
+/* WORKSHOP FLYER */
+
+.flyer-container {
+    text-align: center;
+    margin: 2rem auto;
+}
+
+.flyer-image {
+    display: block;
+    max-width: 100%;
+    width: 350px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.flyer-container p {
+    margin-top: 1rem;
+}
+/* UNDERSTANDING AI SUBSECTIONS */
+
+#what-is-ai,
+#how-ai-is-used,
+#ai-benefits {
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+#what-is-ai {
+  background-color: var(--peach);
+  border-radius: 8px;
+}
+
+#how-ai-is-used {
+  background-color: var(--paper);
+  border-radius: 8px;
+}
+
+#ai-benefits {
+  background-color: var(--peach);
+  border-radius: 8px;
+}
+
+#what-is-ai h3,
+#how-ai-is-used h3,
+#ai-benefits h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#what-is-ai p,
+#how-ai-is-used p,
+#ai-benefits p {
+  line-height: 1.7;
+}
+
+#what-is-ai ul,
+#how-ai-is-used ul,
+#ai-benefits ul {
+  line-height: 1.8;
+  padding-left: 1.5rem;
+}
+.confidence-section {
+    text-align: center;
+}
+.confidence-section .hero-actions {
+    justify-content: center;
 }
